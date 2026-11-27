@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Главная — IdeaBox{% endblock %}
+{% block content %}
+<h2>Мои идеи</h2>
+<form class="filters" method="GET" action="{{ url_for('index') }}">
+    <div>
+        <label for="search">Поиск по названию</label>
+        <input id="search" type="search" name="search" value="{{ search }}" placeholder="Например, Flask">
+    </div>
+    <div>
+        <label for="sort">Сортировка</label>
+        <select id="sort" name="sort">
+            <option value="" {% if sort == '' %}selected{% endif %}>По порядку добавления</option>
+            <option value="title" {% if sort == 'title' %}selected{% endif %}>Название: А → Я</option>
+            <option value="title_desc" {% if sort == 'title_desc' %}selected{% endif %}>Название: Я → А</option>
+        </select>
+    </div>
+    <button type="submit">Применить</button>
+    <a href="{{ url_for('index') }}">Сбросить</a>
+</form>
+<p class="muted">Идей в списке: {{ ideas|length }}</p>
+{% if ideas %}
+    {% for idea in ideas %}
+        <div class="card">
+            <h3>{{ idea.title }}</h3>
+            <p class="description">{{ idea.description }}</p>
+            <a href="{{ url_for('detail', idea_id=idea.id) }}">Подробнее</a>
+        </div>
+    {% endfor %}
+{% else %}
+    {% if search %}
+        <p>По вашему запросу ничего не найдено.</p>
+    {% else %}
+        <p>Пока идей нет.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}
